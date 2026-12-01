@@ -406,6 +406,7 @@
       min-height: 64px;
       display: flex;
       align-items: center;
+      transition: opacity 0.25s ease;
     }
 
     .answers-list {
@@ -671,6 +672,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -850,7 +853,7 @@
           </div>
 
           <div class="question-banner" id="stage-question">
-            Yarışma başlamak üzere...
+            Yüzleşme / Soru Hazırlanıyor...
           </div>
 
           <div class="answers-list" id="stage-answers"></div>
@@ -961,7 +964,10 @@
         <div class="panel-card">
           <h3>
             <span>❓ Aktif Soru ve 5 Popüler Cevap</span>
-            <button class="btn btn-dark btn-sm" onclick="revealAllAnswers()">👁️ Tümünü Aç</button>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-gold btn-sm" id="btn-toggle-question" onclick="toggleQuestionVisibility()">📢 Soruyu Sahneye Aç</button>
+              <button class="btn btn-dark btn-sm" onclick="revealAllAnswers()">👁️ Tümünü Aç</button>
+            </div>
           </h3>
           <label style="font-size:12px; color:var(--text-muted);">Soru Havuzundan Seç (Kullanılmayanlar üstte):</label>
           <select id="question-selector" onchange="selectQuestion(this.value)"></select>
@@ -1008,8 +1014,7 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzPv8IOHERn-wdlYPJs0muMPX9_0l46L6j4myakJAKKdYLXYyKJNCaVn4f80V1DLTc1lQ/exec";
 
     // =========================================================
-    // =========================================================
-    // 2. PANEL ŞİFRE KORUMASI (DOĞRUDAN ŞİFRE KONTROLÜ)
+    // 2. PANEL ŞİFRE KORUMASI
     // =========================================================
     const PANEL_PASSWORD = "eryetis2026";
     const AUTH_STORAGE_KEY = "denizciler_host_auth_v2";
@@ -1098,6 +1103,7 @@
       buzzTeam: null,
       strikes: 0,
       activeQuestionId: null,
+      showQuestion: false,
       revealed: [false, false, false, false, false]
     };
 
@@ -1293,6 +1299,7 @@
         state.strikes = 0;
         state.controlTeam = null;
         state.buzzTeam = null;
+        state.showQuestion = false;
         state.viewMode = 'arena';
       }
       if (shouldBroadcast) broadcastAndRender();
@@ -1314,10 +1321,16 @@
     function selectQuestion(soruId, shouldBroadcast = true) {
       state.activeQuestionId = soruId;
       state.revealed = [false, false, false, false, false];
+      state.showQuestion = false;
       state.strikes = 0;
       state.buzzTeam = null;
       state.controlTeam = null;
       if (shouldBroadcast) broadcastAndRender();
+    }
+
+    function toggleQuestionVisibility() {
+      state.showQuestion = !state.showQuestion;
+      broadcastAndRender();
     }
 
     function setRound(r) {
@@ -1326,6 +1339,7 @@
       state.strikes = 0;
       state.buzzTeam = null;
       state.controlTeam = null;
+      state.showQuestion = false;
       broadcastAndRender();
     }
 
@@ -1518,7 +1532,15 @@
       document.getElementById('tag-B').textContent = state.buzzTeam === 'B' ? '🔔 ÖNCE BASTI!' : (state.controlTeam === 'B' ? '⚓ SÖZ HAKKI' : 'HAZIR');
 
       document.getElementById('stage-pot').textContent = pot;
-      document.getElementById('stage-question').textContent = q ? q.soru : 'Soru bekleniyor...';
+
+      const stageQEl = document.getElementById('stage-question');
+      if (state.showQuestion && q) {
+        stageQEl.textContent = q.soru;
+        stageQEl.style.opacity = '1';
+      } else {
+        stageQEl.textContent = 'Yüzleşme / Soru Hazırlanıyor...';
+        stageQEl.style.opacity = '0.75';
+      }
 
       const stageAnsEl = document.getElementById('stage-answers');
       stageAnsEl.innerHTML = '';
@@ -1555,6 +1577,12 @@
       document.getElementById('host-input-scoreA').value = state.scoreA;
       document.getElementById('host-input-scoreB').value = state.scoreB;
       document.getElementById('host-pot-badge').textContent = `Tur Havuzu: ${pot} Puan (${state.multiplier}x)`;
+
+      const toggleQBtn = document.getElementById('btn-toggle-question');
+      if (toggleQBtn) {
+        toggleQBtn.textContent = state.showQuestion ? '🙈 Soruyu Sahneye Kapat' : '📢 Soruyu Sahneye Aç';
+        toggleQBtn.className = state.showQuestion ? 'btn btn-green btn-sm' : 'btn btn-gold btn-sm';
+      }
 
       for (let r = 1; r <= 4; r++) {
         const btn = document.getElementById(`round-btn-${r}`);
