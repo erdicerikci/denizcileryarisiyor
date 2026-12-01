@@ -1008,45 +1008,35 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzPv8IOHERn-wdlYPJs0muMPX9_0l46L6j4myakJAKKdYLXYyKJNCaVn4f80V1DLTc1lQ/exec";
 
     // =========================================================
-    // 2. PANEL ŞİFRE KORUMASI (SHA-256)
-    // Varsayılan şifre: "eryetis2026"
-    // Kendi şifrenizin SHA-256 hash'ini üretmek için tarayıcı konsolunda şu kodu çalıştırabilirsiniz:
-    // crypto.subtle.digest('SHA-256', new TextEncoder().encode('YENI_SIFRENIZ')).then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('')))
     // =========================================================
-    const PANEL_PASSWORD_SHA256 = "d6326d272e8353907c92a2da26b75e939c7311a51da6066d03d8bc22e129b4ef";
-    const AUTH_STORAGE_KEY = "denizciler_host_auth_v1";
+    // 2. PANEL ŞİFRE KORUMASI (DOĞRUDAN ŞİFRE KONTROLÜ)
+    // =========================================================
+    const PANEL_PASSWORD = "eryetis2026";
+    const AUTH_STORAGE_KEY = "denizciler_host_auth_v2";
     let isHostUnlocked = false;
-
-    async function sha256Hex(text) {
-      const encoded = new TextEncoder().encode(text);
-      const buffer = await crypto.subtle.digest('SHA-256', encoded);
-      return Array.from(new Uint8Array(buffer))
-        .map(b => b.toString(16).padStart(2, '0'))
-        .join('');
-    }
 
     function checkStoredAuth() {
       const saved = sessionStorage.getItem(AUTH_STORAGE_KEY) || localStorage.getItem(AUTH_STORAGE_KEY);
-      if (saved === PANEL_PASSWORD_SHA256) {
+      if (saved === PANEL_PASSWORD) {
         isHostUnlocked = true;
       }
     }
 
-    async function handleUnlock(e) {
+    function handleUnlock(e) {
       e.preventDefault();
       const input = document.getElementById('panel-password-input');
       const errEl = document.getElementById('auth-error-msg');
       const remember = document.getElementById('remember-auth-check').checked;
-      const hash = await sha256Hex(input.value.trim());
+      const entered = input.value.trim();
 
-      if (hash === PANEL_PASSWORD_SHA256) {
+      if (entered === PANEL_PASSWORD) {
         isHostUnlocked = true;
         errEl.textContent = '';
         input.value = '';
         if (remember) {
-          localStorage.setItem(AUTH_STORAGE_KEY, hash);
+          localStorage.setItem(AUTH_STORAGE_KEY, entered);
         } else {
-          sessionStorage.setItem(AUTH_STORAGE_KEY, hash);
+          sessionStorage.setItem(AUTH_STORAGE_KEY, entered);
         }
         applyAuthGate();
         fetchFromSheets();
