@@ -36,7 +36,7 @@
       font-family: 'Montserrat', sans-serif;
     }
 
-    /* ---------------- ŞİFRE GİRİŞ EKRANI (LOCK SCREEN) ---------------- */
+    /* ---------------- ŞİFRE GİRİŞ EKRANI ---------------- */
     #auth-gate {
       position: fixed;
       inset: 0;
@@ -50,25 +50,23 @@
         linear-gradient(180deg, #07162c 0%, #030a14 100%);
     }
 
-    #auth-gate.active {
-      display: flex;
-    }
+    #auth-gate.active { display: flex; }
 
     .auth-card {
       width: 100%;
       max-width: 420px;
-      background: rgba(12, 34, 66, 0.95);
+      background: rgba(12, 34, 66, 0.96);
       border: 2px solid var(--gold);
       border-radius: 24px;
       padding: 32px 28px;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
     }
 
     .auth-icon {
       width: 64px;
       height: 64px;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
       color: var(--navy-deep);
@@ -135,28 +133,37 @@
       margin-bottom: 10px;
     }
 
-    /* ---------------- EKRAN SEÇİCİ (MOD BAR) ---------------- */
+    /* ---------------- ÜST MOD ÇUBUĞU ---------------- */
     .mode-switcher {
       position: fixed;
-      top: 12px;
+      top: 10px;
       right: 14px;
       z-index: 9999;
       display: flex;
-      gap: 8px;
-      background: rgba(6, 19, 38, 0.85);
+      gap: 6px;
+      background: rgba(6, 19, 38, 0.9);
       backdrop-filter: blur(8px);
-      padding: 6px 10px;
+      padding: 5px 8px;
       border-radius: 999px;
       border: 1px solid rgba(245, 185, 33, 0.35);
+      transition: opacity 0.25s ease;
+    }
+
+    /* Sahne modunda sağ üst çubuk başlığı kapatmasın diye yarı saydam bekler, üzerine gelince açılır */
+    body.is-stage-mode .mode-switcher {
+      opacity: 0.18;
+    }
+    body.is-stage-mode .mode-switcher:hover {
+      opacity: 1;
     }
 
     .mode-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s;
@@ -236,16 +243,14 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      background: rgba(18, 49, 92, 0.8);
+      background: rgba(18, 49, 92, 0.85);
       border: 2px solid var(--gold);
       padding: 10px 22px;
       border-radius: 16px;
       box-shadow: 0 8px 25px rgba(0,0,0,0.4);
     }
 
-    .meta-item {
-      text-align: center;
-    }
+    .meta-item { text-align: center; }
 
     .meta-label {
       font-size: 11px;
@@ -286,7 +291,7 @@
       border-radius: 24px;
       padding: 26px 18px;
       text-align: center;
-      transition: all 0.35s ease;
+      transition: all 0.3s ease;
       position: relative;
       box-shadow: 0 15px 35px rgba(0,0,0,0.45);
     }
@@ -397,16 +402,27 @@
     .question-banner {
       background: rgba(255, 255, 255, 0.06);
       border-left: 5px solid var(--gold);
-      padding: 14px 18px;
+      padding: 16px 20px;
       border-radius: 12px;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       color: #fff;
       margin-bottom: 18px;
-      min-height: 64px;
+      min-height: 68px;
       display: flex;
       align-items: center;
-      transition: opacity 0.25s ease;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .question-banner.is-hidden-state {
+      border-left-color: var(--sky);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--sky);
+      font-size: 18px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
     .answers-list {
@@ -640,7 +656,7 @@
     /* ---------------- SUNUCU / HAKEM KONTROL PANELİ ---------------- */
     #host-view {
       display: none;
-      padding: 58px 20px 30px;
+      padding: 54px 20px 30px;
       max-width: 1480px;
       margin: 0 auto;
     }
@@ -649,13 +665,13 @@
 
     .host-grid {
       display: grid;
-      grid-template-columns: 360px 1fr 370px;
+      grid-template-columns: 350px 1fr 360px;
       gap: 18px;
       align-items: start;
     }
 
     .panel-card {
-      background: rgba(12, 34, 66, 0.92);
+      background: rgba(12, 34, 66, 0.94);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 16px;
       padding: 16px;
@@ -664,7 +680,7 @@
     }
 
     .panel-card h3 {
-      font-size: 14px;
+      font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--gold);
@@ -716,6 +732,14 @@
       margin-bottom: 10px;
     }
 
+    .question-control-box {
+      background: #061326;
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
     .host-answer-row {
       display: flex;
       align-items: center;
@@ -764,11 +788,11 @@
 </head>
 <body>
 
-  <!-- ŞİFRE KORUMA EKRANI (KONTROL PANELİ İÇİN) -->
+  <!-- ŞİFRE KORUMA EKRANI -->
   <div id="auth-gate">
     <div class="auth-card">
       <div class="auth-icon">🔐</div>
-      <h2>Sunucu Paneli Girişi</h2>
+      <h2>Sunucu Paneli Girişi <span style="font-size:12px; color:var(--gold); vertical-align:middle;">v3.0</span></h2>
       <p>Eryetiş Reis Denizcilik Meslek Lisesi — Denizciler Yarışıyor kontrol paneli şifre korumalıdır.</p>
 
       <form onsubmit="handleUnlock(event)">
@@ -800,8 +824,8 @@
 
   <!-- ÜST EKRAN GEÇİŞ ÇUBUĞU -->
   <div class="mode-switcher">
-    <button class="mode-btn active" id="btn-mode-host" onclick="switchMode('host')">🎛️ Sunucu Kontrol Paneli</button>
-    <button class="mode-btn" id="btn-mode-stage" onclick="switchMode('stage')">📺 Sahne / Projeksiyon Ekranı</button>
+    <button class="mode-btn active" id="btn-mode-host" onclick="switchMode('host')">🎛️ Sunucu Paneli</button>
+    <button class="mode-btn" id="btn-mode-stage" onclick="switchMode('stage')">📺 Sahne Ekranı</button>
     <button class="mode-btn" id="btn-mute" onclick="toggleMute()">🔊 Ses Açık</button>
     <button class="mode-btn" id="btn-lock" onclick="lockHostPanel()" title="Paneli Kilitle">🔒 Kilitle</button>
   </div>
@@ -810,7 +834,7 @@
   <div class="big-strike-overlay" id="big-strike-overlay"></div>
 
   <!-- =========================================================
-       1. SAHNE / PROJEKSİYON EKRANI (2. SEKMEYE AÇIP TAM EKRAN YAPIN)
+       1. SAHNE / PROJEKSİYON EKRANI
        ========================================================= -->
   <div id="stage-view">
     <header class="stage-header">
@@ -852,8 +876,8 @@
             <span class="pot-value" id="stage-pot">0</span>
           </div>
 
-          <div class="question-banner" id="stage-question">
-            Yüzleşme / Soru Hazırlanıyor...
+          <div class="question-banner is-hidden-state" id="stage-question">
+            ⚓ YÜZLEŞME BEKLENİYOR...
           </div>
 
           <div class="answers-list" id="stage-answers"></div>
@@ -886,22 +910,23 @@
   </div>
 
   <!-- =========================================================
-       2. SUNUCU / HAKEM KONTROL PANELİ (1. SEKME - LAPTOP EKRANI)
+       2. SUNUCU / HAKEM KONTROL PANELİ
        ========================================================= -->
   <div id="host-view">
     <div class="host-grid">
+      <!-- SOL KOLON -->
       <div>
         <div class="panel-card">
           <h3>
-            <span><span class="status-dot"></span>Google E-Tablo Bağlantısı</span>
+            <span><span class="status-dot"></span>E-Tablo & Ekranlar <span style="font-size:10px; color:var(--sky);">(v3.0)</span></span>
             <button class="btn btn-dark btn-sm" onclick="fetchFromSheets()">🔄 Yenile</button>
           </h3>
           <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;" id="sync-status">
-            Bağlantı hazır. Yeni bir sekmede daha açıp üstten "Sahne Ekranı"na geçin.
+            Bağlantı kuruluyor...
           </p>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-blue w-full" onclick="openStageWindow()">📺 Sahne Sekmesi Aç</button>
-            <button class="btn btn-gold w-full" onclick="toggleStageViewMode()">🏆 Ağaç / Tahta Geçişi</button>
+            <button class="btn btn-gold w-full" onclick="toggleStageViewMode()">🏆 Ağaç / Tahta</button>
           </div>
         </div>
 
@@ -937,10 +962,11 @@
         </div>
       </div>
 
+      <!-- ORTA KOLON -->
       <div>
         <div class="panel-card">
           <h3>
-            <span>🎯 Tur ve Çarpan Yönetimi</span>
+            <span>🎯 Tur ve Yüzleşme Kontrolü</span>
             <span style="color:#fff;" id="host-pot-badge">Tur Havuzu: 0 Puan</span>
           </h3>
           <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:12px;">
@@ -950,30 +976,39 @@
             <button class="btn btn-dark" id="round-btn-4" onclick="setRound(4)">4. Tur (4x)</button>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
             <button class="btn btn-gold" onclick="triggerBuzz('A')">🔔 Yüzleşme: Takım A (Tuş: 1)</button>
-            <button class="btn btn-dark" onclick="clearBuzz()">⚪ Yüzleşme Temizle</button>
             <button class="btn btn-gold" onclick="triggerBuzz('B')">🔔 Yüzleşme: Takım B (Tuş: 2)</button>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-            <button class="btn btn-blue btn-sm" onclick="setControlTeam('A')">⬅️ Soru Kontrolü: Takım A</button>
-            <button class="btn btn-blue btn-sm" onclick="setControlTeam('B')">➡️ Soru Kontrolü: Takım B</button>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <button class="btn btn-blue btn-sm" onclick="setControlTeam('A')">⬅️ Söz Hakkı: A</button>
+            <button class="btn btn-dark btn-sm" onclick="clearBuzz()">⚪ Yüzleşme & Söz Sıfırla</button>
+            <button class="btn btn-blue btn-sm" onclick="setControlTeam('B')">➡️ Söz Hakkı: B</button>
           </div>
         </div>
 
         <div class="panel-card">
           <h3>
             <span>❓ Aktif Soru ve 5 Popüler Cevap</span>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-gold btn-sm" id="btn-toggle-question" onclick="toggleQuestionVisibility()">📢 Soruyu Sahneye Aç</button>
-              <button class="btn btn-dark btn-sm" onclick="revealAllAnswers()">👁️ Tümünü Aç</button>
-            </div>
+            <button class="btn btn-dark btn-sm" onclick="revealAllAnswers()">👁️ Tüm Cevapları Aç</button>
           </h3>
-          <label style="font-size:12px; color:var(--text-muted);">Soru Havuzundan Seç (Kullanılmayanlar üstte):</label>
+
+          <label style="font-size:12px; color:var(--text-muted);">Soru Havuzundan Seç:</label>
           <select id="question-selector" onchange="selectQuestion(this.value)"></select>
 
-          <div style="background:#061326; padding:10px 12px; border-radius:10px; font-weight:700; font-size:14px; margin-bottom:12px; border-left:4px solid var(--gold);" id="host-active-question">
-            Soru seçiniz...
+          <!-- SORU GÖSTER / GİZLE KONTROL KUTUSU -->
+          <div class="question-control-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
+              <span id="host-q-visibility-status" style="font-size:12px; font-weight:800; color:var(--sky);">
+                🙈 SAHNE DURUMU: SORU GİZLİ
+              </span>
+              <button type="button" class="btn btn-gold" id="btn-toggle-question" onclick="toggleQuestionVisibility()">
+                📢 SORUYU SAHNEYE GÖSTER (Tuş: Q)
+              </button>
+            </div>
+            <div style="font-weight:700; font-size:14px; color:#fff; line-height:1.45;" id="host-active-question">
+              Soru seçiniz...
+            </div>
           </div>
 
           <div id="host-answers-container"></div>
@@ -990,6 +1025,7 @@
         </div>
       </div>
 
+      <!-- SAĞ KOLON: BUZZIN.LIVE -->
       <div>
         <div class="panel-card">
           <h3>
@@ -997,7 +1033,7 @@
             <a href="https://buzzin.live" target="_blank" style="color:var(--sky); font-size:11px; text-decoration:none;">Yeni Pencerede Aç ↗</a>
           </h3>
           <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
-            Buradan oda oluşturup kodu öğrencilere verin. Kimin bastığını görünce klavyeden <b>1</b> (Takım A) veya <b>2</b> (Takım B) tuşuna basarak sahneyi kilitleyebilirsiniz.
+            Oda oluşturup kodu yarışmacılara verin. Kimin bastığını görünce klavyeden <b>1</b> (Takım A) veya <b>2</b> (Takım B) tuşuna basarak sahneyi kilitleyebilirsiniz.
           </p>
           <div class="buzzin-frame-box">
             <iframe src="https://buzzin.live" title="BuzzIn.live Buzzer" allow="autoplay"></iframe>
@@ -1017,7 +1053,8 @@
     // 2. PANEL ŞİFRE KORUMASI
     // =========================================================
     const PANEL_PASSWORD = "eryetis2026";
-    const AUTH_STORAGE_KEY = "denizciler_host_auth_v2";
+    const AUTH_STORAGE_KEY = "denizciler_host_auth_v3";
+    const STATE_STORAGE_KEY = "denizciler_live_state_v3";
     let isHostUnlocked = false;
 
     function checkStoredAuth() {
@@ -1080,12 +1117,11 @@
       }
     }
 
-    // İki sekme arası anlık senkronizasyon kanalı
-    const channel = new BroadcastChannel('denizciler_yarisiyor_channel');
+    // =========================================================
+    // 3. SENKRONİZASYON KANALI VE UYGULAMA DURUMU
+    // =========================================================
+    const channel = new BroadcastChannel('denizciler_yarisiyor_channel_v3');
 
-    // =========================================================
-    // 3. UYGULAMA DURUMU (STATE)
-    // =========================================================
     let state = {
       viewMode: 'arena',
       muted: false,
@@ -1104,8 +1140,13 @@
       strikes: 0,
       activeQuestionId: null,
       showQuestion: false,
+      potAwarded: false,
       revealed: [false, false, false, false, false]
     };
+
+    function isStageTab() {
+      return document.getElementById('stage-view').classList.contains('active');
+    }
 
     // =========================================================
     // 4. ORİJİNAL YARIŞMA TARZI SES MOTORU
@@ -1191,14 +1232,19 @@
         const data = await res.json();
         if (data.status === 'ok') {
           state.takimlar = data.takimlar || [];
-          state.sorular = data.sorular || [];
+          state.sorular = (data.sorular || []).map(s => ({
+            ...s,
+            id: String(s.id).trim()
+          }));
           state.turnuva = data.turnuva || [];
 
-          populateMatchSelector();
-          populateQuestionSelector();
-          if (!state.activeQuestionId && state.sorular.length > 0) {
-            const firstUnused = state.sorular.find(s => !s.kullanildi) || state.sorular[0];
-            selectQuestion(firstUnused.id, false);
+          if (!isStageTab()) {
+            populateMatchSelector();
+            populateQuestionSelector();
+            if (!state.activeQuestionId && state.sorular.length > 0) {
+              const firstUnused = state.sorular.find(s => !s.kullanildi) || state.sorular[0];
+              selectQuestion(firstUnused.id, false);
+            }
           }
           if (statusEl) statusEl.textContent = `✅ Bağlı (${state.sorular.length} soru, ${state.turnuva.length} maç yüklendi)`;
           broadcastAndRender();
@@ -1252,7 +1298,7 @@
           method: 'POST',
           body: JSON.stringify({ action: 'markQuestionUsed', soruId: soruId, used: true })
         });
-        const q = state.sorular.find(s => String(s.id) === String(soruId));
+        const q = state.sorular.find(s => String(s.id).trim() === String(soruId).trim());
         if (q) q.kullanildi = true;
         populateQuestionSelector();
       } catch (e) { console.error(e); }
@@ -1273,6 +1319,7 @@
     // =========================================================
     function populateMatchSelector() {
       const sel = document.getElementById('match-selector');
+      if (!sel) return;
       sel.innerHTML = '';
       state.turnuva.forEach(m => {
         const opt = document.createElement('option');
@@ -1300,6 +1347,7 @@
         state.controlTeam = null;
         state.buzzTeam = null;
         state.showQuestion = false;
+        state.potAwarded = false;
         state.viewMode = 'arena';
       }
       if (shouldBroadcast) broadcastAndRender();
@@ -1307,21 +1355,23 @@
 
     function populateQuestionSelector() {
       const sel = document.getElementById('question-selector');
+      if (!sel) return;
       sel.innerHTML = '';
       const sorted = [...state.sorular].sort((a, b) => Number(a.kullanildi) - Number(b.kullanildi));
       sorted.forEach(q => {
         const opt = document.createElement('option');
-        opt.value = q.id;
+        opt.value = String(q.id).trim();
         opt.textContent = `${q.kullanildi ? '✅ [Kullanıldı] ' : '🆕 '}${q.id} (${q.kategori}): ${q.soru.slice(0, 65)}...`;
-        if (String(q.id) === String(state.activeQuestionId)) opt.selected = true;
+        if (String(q.id).trim() === String(state.activeQuestionId).trim()) opt.selected = true;
         sel.appendChild(opt);
       });
     }
 
     function selectQuestion(soruId, shouldBroadcast = true) {
-      state.activeQuestionId = soruId;
+      state.activeQuestionId = String(soruId).trim();
       state.revealed = [false, false, false, false, false];
       state.showQuestion = false;
+      state.potAwarded = false;
       state.strikes = 0;
       state.buzzTeam = null;
       state.controlTeam = null;
@@ -1340,6 +1390,7 @@
       state.buzzTeam = null;
       state.controlTeam = null;
       state.showQuestion = false;
+      state.potAwarded = false;
       broadcastAndRender();
     }
 
@@ -1353,6 +1404,7 @@
 
     function clearBuzz() {
       state.buzzTeam = null;
+      state.controlTeam = null;
       broadcastAndRender();
     }
 
@@ -1393,7 +1445,8 @@
     }
 
     function calculateCurrentPot() {
-      const q = state.sorular.find(s => String(s.id) === String(state.activeQuestionId));
+      if (state.potAwarded) return 0;
+      const q = getActiveQuestion();
       if (!q) return 0;
       let raw = 0;
       q.cevaplar.forEach((c, idx) => {
@@ -1407,6 +1460,7 @@
       if (pot === 0) return;
       if (team === 'A') state.scoreA += pot;
       if (team === 'B') state.scoreB += pot;
+      state.potAwarded = true;
       playSound('win');
       broadcastSound('win');
       broadcastAndRender();
@@ -1418,11 +1472,18 @@
       broadcastAndRender();
     }
 
+    function getActiveQuestion() {
+      if (!state.sorular || state.sorular.length === 0) return null;
+      const targetId = String(state.activeQuestionId || '').trim();
+      return state.sorular.find(s => String(s.id).trim() === targetId) || state.sorular[0];
+    }
+
     // =========================================================
-    // 7. EKRAN MODLARI VE SENKRONİZASYON
+    // 7. EKRAN MODLARI VE SENKRONİZASYON (BroadcastChannel + Storage)
     // =========================================================
     function switchMode(mode) {
       const isStage = (mode === 'stage');
+      document.body.classList.toggle('is-stage-mode', isStage);
       document.getElementById('stage-view').classList.toggle('active', isStage);
       document.getElementById('btn-mode-host').classList.toggle('active', !isStage);
       document.getElementById('btn-mode-stage').classList.toggle('active', isStage);
@@ -1431,6 +1492,7 @@
     }
 
     function openStageWindow() {
+      saveStateToLocalStorage();
       window.open(window.location.href.split('#')[0] + '#stage', '_blank');
     }
 
@@ -1445,7 +1507,28 @@
       broadcastAndRender();
     }
 
+    function saveStateToLocalStorage() {
+      try {
+        localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { console.error(e); }
+    }
+
+    function loadStateFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STATE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          return true;
+        }
+      } catch (e) { console.error(e); }
+      return false;
+    }
+
     function broadcastAndRender() {
+      if (!isStageTab()) {
+        saveStateToLocalStorage();
+      }
       channel.postMessage({ type: 'STATE_SYNC', state });
       renderAll();
     }
@@ -1478,15 +1561,27 @@
         state = msg.state;
         renderAll();
       } else if (msg.type === 'PLAY_SOUND') {
-        if (document.getElementById('stage-view').classList.contains('active')) {
+        if (isStageTab()) {
           playSound(msg.soundType);
         }
       } else if (msg.type === 'STRIKE_OVERLAY') {
         showStrikeOverlay(msg.count);
       } else if (msg.type === 'REQUEST_STATE') {
-        channel.postMessage({ type: 'STATE_SYNC', state });
+        if (!isStageTab()) {
+          channel.postMessage({ type: 'STATE_SYNC', state });
+        }
       }
     };
+
+    // Farklı pencereler arası localStorage yedek dinleyicisi
+    window.addEventListener('storage', (e) => {
+      if (e.key === STATE_STORAGE_KEY && e.newValue) {
+        try {
+          state = JSON.parse(e.newValue);
+          renderAll();
+        } catch (err) { console.error(err); }
+      }
+    });
 
     document.addEventListener('keydown', (e) => {
       if (!isHostUnlocked) return;
@@ -1495,6 +1590,7 @@
       if (e.key === '1') triggerBuzz('A');
       if (e.key === '2') triggerBuzz('B');
       if (e.key.toLowerCase() === 'x') addStrike();
+      if (e.key.toLowerCase() === 'q') toggleQuestionVisibility();
     });
 
     // =========================================================
@@ -1509,9 +1605,10 @@
 
     function renderAll() {
       const activeMatch = state.turnuva.find(m => m.MacID === state.activeMatchId) || { Asama: 'Denizciler Yarışıyor' };
-      const q = state.sorular.find(s => String(s.id) === String(state.activeQuestionId));
+      const q = getActiveQuestion();
       const pot = calculateCurrentPot();
 
+      // --- SAHNE EKRANI ---
       document.getElementById('stage-phase').textContent = activeMatch.Asama;
       document.getElementById('stage-round').textContent = state.round;
       document.getElementById('stage-multiplier').textContent = `${state.multiplier}x`;
@@ -1536,17 +1633,17 @@
       const stageQEl = document.getElementById('stage-question');
       if (state.showQuestion && q) {
         stageQEl.textContent = q.soru;
-        stageQEl.style.opacity = '1';
+        stageQEl.classList.remove('is-hidden-state');
       } else {
-        stageQEl.textContent = 'Yüzleşme / Soru Hazırlanıyor...';
-        stageQEl.style.opacity = '0.75';
+        stageQEl.textContent = '⚓ YÜZLEŞME BEKLENİYOR...';
+        stageQEl.classList.add('is-hidden-state');
       }
 
       const stageAnsEl = document.getElementById('stage-answers');
       stageAnsEl.innerHTML = '';
       for (let i = 0; i < 5; i++) {
         const ans = q && q.cevaplar[i] ? q.cevaplar[i] : { metin: '---', puan: 0 };
-        const isRev = state.revealed[i];
+        const isRev = Boolean(state.revealed[i]);
         stageAnsEl.innerHTML += `
           <div class="answer-slot ${isRev ? 'revealed' : ''}">
             <div class="answer-inner">
@@ -1570,6 +1667,7 @@
       document.getElementById('stage-bracket-panel').classList.toggle('show', state.viewMode === 'bracket');
       renderBracket();
 
+      // --- SUNUCU KONTROL PANELİ ---
       if (!isHostUnlocked) return;
 
       document.getElementById('host-label-A').textContent = state.teamA;
@@ -1579,14 +1677,24 @@
       document.getElementById('host-pot-badge').textContent = `Tur Havuzu: ${pot} Puan (${state.multiplier}x)`;
 
       const toggleQBtn = document.getElementById('btn-toggle-question');
-      if (toggleQBtn) {
-        toggleQBtn.textContent = state.showQuestion ? '🙈 Soruyu Sahneye Kapat' : '📢 Soruyu Sahneye Aç';
-        toggleQBtn.className = state.showQuestion ? 'btn btn-green btn-sm' : 'btn btn-gold btn-sm';
+      const statusQEl = document.getElementById('host-q-visibility-status');
+      if (toggleQBtn && statusQEl) {
+        if (state.showQuestion) {
+          toggleQBtn.textContent = '🙈 SORUYU SAHNEDE GİZLE (Tuş: Q)';
+          toggleQBtn.className = 'btn btn-green';
+          statusQEl.textContent = '📢 SAHNE DURUMU: SORU EKRANDA AÇIK';
+          statusQEl.style.color = 'var(--emerald)';
+        } else {
+          toggleQBtn.textContent = '📢 SORUYU SAHNEYE GÖSTER (Tuş: Q)';
+          toggleQBtn.className = 'btn btn-gold';
+          statusQEl.textContent = '🙈 SAHNE DURUMU: SORU GİZLİ';
+          statusQEl.style.color = 'var(--sky)';
+        }
       }
 
       for (let r = 1; r <= 4; r++) {
         const btn = document.getElementById(`round-btn-${r}`);
-        btn.className = (state.round === r) ? 'btn btn-gold' : 'btn btn-dark';
+        if (btn) btn.className = (state.round === r) ? 'btn btn-gold' : 'btn btn-dark';
       }
 
       document.getElementById('host-active-question').textContent = q ? `${q.id} — ${q.soru}` : 'Soru seçiniz...';
@@ -1595,7 +1703,7 @@
       hostAnsContainer.innerHTML = '';
       if (q) {
         q.cevaplar.forEach((c, idx) => {
-          const open = state.revealed[idx];
+          const open = Boolean(state.revealed[idx]);
           hostAnsContainer.innerHTML += `
             <div class="host-answer-row ${open ? 'is-open' : ''}">
               <div>
@@ -1675,12 +1783,15 @@
     window.addEventListener('DOMContentLoaded', () => {
       checkStoredAuth();
       if (window.location.hash === '#stage') {
+        loadStateFromLocalStorage();
         switchMode('stage');
         channel.postMessage({ type: 'REQUEST_STATE' });
       } else {
         applyAuthGate();
+        if (isHostUnlocked) {
+          fetchFromSheets();
+        }
       }
-      fetchFromSheets();
     });
   </script>
 </body>
