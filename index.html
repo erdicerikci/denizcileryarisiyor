@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Denizciler Yarışıyor — Eryetiş Reis Denizcilik Meslek Lisesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #061326;
+      --navy-mid: #0c2242;
+      --navy-card: #12315c;
+      --gold: #f5b921;
+      --gold-light: #ffe07d;
+      --gold-dark: #b88108;
+      --crimson: #e11d48;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #102d56 0%, var(--navy-deep) 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* ---------------- EKRAN SEÇİCİ (MOD BAR) ---------------- */
+    .mode-switcher {
+      position: fixed;
+      top: 12px;
+      right: 14px;
+      z-index: 9999;
+      display: flex;
+      gap: 8px;
+      background: rgba(6, 19, 38, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 185, 33, 0.35);
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .mode-btn:hover:not(.active) {
+      color: #fff;
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    /* ---------------- SAHNE / PROJEKSİYON EKRANI ---------------- */
+    #stage-view {
+      display: none;
+      min-height: 100vh;
+      padding: 20px 32px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(ellipse at 50% 90%, rgba(245, 185, 33, 0.12), transparent 60%),
+        linear-gradient(180deg, #07162c 0%, #040d1a 100%);
+    }
+
+    #stage-view.active { display: flex; }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid rgba(245, 185, 33, 0.3);
+      padding-bottom: 14px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .anchor-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--navy-deep);
+      box-shadow: 0 0 20px rgba(245, 185, 33, 0.45);
+    }
+
+    .brand-title h1 {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(180deg, #fff 20%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .brand-title p {
+      font-size: 13px;
+      color: var(--sky);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .match-meta-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(18, 49, 92, 0.8);
+      border: 2px solid var(--gold);
+      padding: 10px 22px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .meta-item {
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .meta-val {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .multiplier-badge {
+      background: var(--crimson);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(225, 29, 72, 0.6);
+    }
+
+    /* ANA ARENA: TAKIM A - ANKET TAHTASI - TAKIM B */
+    .stage-arena {
+      display: grid;
+      grid-template-columns: 260px 1fr 260px;
+      gap: 24px;
+      align-items: center;
+      my: auto;
+      padding: 18px 0;
+    }
+
+    .team-podium {
+      background: linear-gradient(180deg, #102c54 0%, #091a34 100%);
+      border: 3px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 26px 18px;
+      text-align: center;
+      transition: all 0.35s ease;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+    }
+
+    .team-podium.active-control {
+      border-color: var(--gold);
+      box-shadow: 0 0 35px rgba(245, 185, 33, 0.55);
+      transform: scale(1.03);
+    }
+
+    .team-podium.buzz-winner {
+      border-color: #22c55e;
+      background: linear-gradient(180deg, #0f3d2e 0%, #091a34 100%);
+      box-shadow: 0 0 45px rgba(34, 197, 94, 0.75);
+      transform: scale(1.06);
+    }
+
+    .control-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .team-podium.active-control .control-tag {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .team-podium.buzz-winner .control-tag {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .team-class-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .team-roster {
+      font-size: 12px;
+      color: var(--sky);
+      min-height: 34px;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .team-score-box {
+      background: #040c18;
+      border: 2px solid rgba(245, 185, 33, 0.45);
+      border-radius: 16px;
+      padding: 14px 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    /* ORTA ANKET TAHTASI */
+    .survey-board {
+      background: linear-gradient(180deg, #0d2547 0%, #07152b 100%);
+      border: 4px solid var(--gold);
+      border-radius: 28px;
+      padding: 24px 28px;
+      box-shadow:
+        0 0 0 6px rgba(245, 185, 33, 0.15),
+        0 25px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .round-pot-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      background: rgba(4, 12, 24, 0.7);
+      padding: 12px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(245, 185, 33, 0.3);
+    }
+
+    .pot-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .pot-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 18px rgba(245, 185, 33, 0.6);
+    }
+
+    .question-banner {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 5px solid var(--gold);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 21px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 18px;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+    }
+
+    .answers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .answer-slot {
+      height: 62px;
+      perspective: 1000px;
+    }
+
+    .answer-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .answer-slot.revealed .answer-inner {
+      transform: rotateX(180deg);
+    }
+
+    .answer-front, .answer-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+    }
+
+    .answer-front {
+      background: linear-gradient(90deg, #15396b 0%, #1d4ed8 50%, #15396b 100%);
+      border: 2px solid rgba(255,255,255,0.22);
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(255,255,255,0.15);
+    }
+
+    .rank-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .answer-back {
+      transform: rotateX(180deg);
+      background: linear-gradient(90deg, #0f294a 0%, #163d70 100%);
+      border: 2px solid var(--gold);
+      justify-content: space-between;
+    }
+
+    .ans-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .ans-points {
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 10px;
+      min-width: 64px;
+      text-align: center;
+    }
+
+    /* YANLIŞ ÇARPILAR (X - X - X) */
+    .strikes-bar {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .strike-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.15);
+      background: rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.12);
+      transition: all 0.25s;
+    }
+
+    .strike-box.active {
+      border-color: var(--crimson);
+      background: rgba(225, 29, 72, 0.22);
+      color: var(--crimson);
+      text-shadow: 0 0 18px rgba(225, 29, 72, 0.85);
+      transform: scale(1.08);
+    }
+
+    /* BÜYÜK EKRAN ORTASI DEV X OVERLAY */
+    .big-strike-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 5, 10, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      z-index: 5000;
+      pointer-events: none;
+    }
+
+    .big-strike-overlay.show {
+      display: flex;
+      animation: popStrike 0.35s ease-out;
+    }
+
+    .giant-x {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 210px;
+      font-weight: 900;
+      color: #ff1e42;
+      border: 14px solid #ff1e42;
+      border-radius: 32px;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 4, 10, 0.9);
+      box-shadow: 0 0 60px rgba(255, 30, 66, 0.9);
+    }
+
+    @keyframes popStrike {
+      0% { transform: scale(0.4); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* SAHNE GÖRÜNÜMÜ İÇİNDE TURNUVA AĞACI MODU */
+    #stage-bracket-panel {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    #stage-bracket-panel.show { display: flex; }
+    #stage-arena-wrapper.hide { display: none; }
+
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .bracket-col-title {
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(245, 185, 33, 0.3);
+    }
+
+    .b-card {
+      background: rgba(16, 44, 84, 0.88);
+      border: 2px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .b-card.final-card {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(245, 185, 33, 0.18), rgba(16, 44, 84, 0.95));
+      box-shadow: 0 0 30px rgba(245, 185, 33, 0.3);
+    }
+
+    .b-card-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .b-team-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(4, 12, 24, 0.65);
+      margin-bottom: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .b-team-row.winner {
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid var(--emerald);
+      color: #6ee7b7;
+    }
+
+    /* ---------------- SUNUCU / HAKEM KONTROL PANELİ ---------------- */
+    #host-view {
+      display: none;
+      padding: 58px 20px 30px;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    #host-view.active { display: block; }
+
+    .host-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr 370px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: rgba(12, 34, 66, 0.92);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .panel-card h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: var(--gold); color: var(--navy-deep); }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-blue:hover { background: #3b82f6; }
+    .btn-green { background: var(--emerald); color: #052e16; }
+    .btn-green:hover { background: #34d399; }
+    .btn-red { background: var(--crimson); color: #fff; }
+    .btn-red:hover { background: #f43f5e; }
+    .btn-dark { background: rgba(255,255,255,0.1); color: #fff; }
+    .btn-dark:hover { background: rgba(255,255,255,0.18); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .w-full { width: 100%; }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      background: #061326;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .host-answer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #07162c;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .host-answer-row.is-open {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .buzzin-frame-box {
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: #050e1c;
+    }
+
+    .buzzin-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      margin-right: 6px;
+    }
+
+    @media (max-width: 1150px) {
+      .host-grid { grid-template-columns: 1fr; }
+      .stage-arena { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST EKRAN GEÇİŞ ÇUBUĞU -->
+  <div class="mode-switcher">
+    <button class="mode-btn active" id="btn-mode-host" onclick="switchMode('host')">🎛️ Sunucu Kontrol Paneli</button>
+    <button class="mode-btn" id="btn-mode-stage" onclick="switchMode('stage')">📺 Sahne / Projeksiyon Ekranı</button>
+    <button class="mode-btn" id="btn-mute" onclick="toggleMute()">🔊 Ses Açık</button>
+  </div>
+
+  <!-- DEV KIRMIZI ÇARPI EFEKTİ (SAHNE İÇİN) -->
+  <div class="big-strike-overlay" id="big-strike-overlay"></div>
+
+  <!-- =========================================================
+       1. SAHNE / PROJEKSİYON EKRANI (2. SEKMEYE AÇIP TAM EKRAN YAPIN)
+       ========================================================= -->
+  <div id="stage-view">
+    <header class="stage-header">
+      <div class="brand-box">
+        <div class="anchor-badge">⚓</div>
+        <div class="brand-title">
+          <h1>Denizciler Yarışıyor</h1>
+          <p>Eryetiş Reis Denizcilik Meslek Lisesi</p>
+        </div>
+      </div>
+
+      <div class="match-meta-pill">
+        <div class="meta-item">
+          <div class="meta-label">Aşama</div>
+          <div class="meta-val" id="stage-phase">9. Sınıflar Elemesi</div>
+        </div>
+        <div style="width:1px; height:34px; background:rgba(255,255,255,0.15)"></div>
+        <div class="meta-item">
+          <div class="meta-label">Tur</div>
+          <div class="meta-val"><span id="stage-round">1</span> / 4</div>
+        </div>
+        <div class="multiplier-badge" id="stage-multiplier">1x</div>
+      </div>
+    </header>
+
+    <!-- CANLI YARIŞMA ARENASI -->
+    <div id="stage-arena-wrapper">
+      <div class="stage-arena">
+        <!-- SOL TAKIM -->
+        <div class="team-podium" id="podium-A">
+          <div class="control-tag" id="tag-A">HAZIR</div>
+          <div class="team-class-name" id="stage-teamA-name">9-A</div>
+          <div class="team-roster" id="stage-teamA-roster"></div>
+          <div class="team-score-box" id="stage-teamA-score">0</div>
+        </div>
+
+        <!-- ORTA 5 CEVAPLI TAHTA -->
+        <div class="survey-board">
+          <div class="round-pot-bar">
+            <span class="pot-label">Tur Puan Havuzu</span>
+            <span class="pot-value" id="stage-pot">0</span>
+          </div>
+
+          <div class="question-banner" id="stage-question">
+            Yarışma başlamak üzere...
+          </div>
+
+          <div class="answers-list" id="stage-answers">
+            <!-- JS ile 5 cevap slotu oluşturulacak -->
+          </div>
+
+          <div class="strikes-bar">
+            <div class="strike-box" id="stage-x-1">X</div>
+            <div class="strike-box" id="stage-x-2">X</div>
+            <div class="strike-box" id="stage-x-3">X</div>
+          </div>
+        </div>
+
+        <!-- SAĞ TAKIM -->
+        <div class="team-podium" id="podium-B">
+          <div class="control-tag" id="tag-B">HAZIR</div>
+          <div class="team-class-name" id="stage-teamB-name">9-B</div>
+          <div class="team-roster" id="stage-teamB-roster"></div>
+          <div class="team-score-box" id="stage-teamB-score">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANLI TURNUVA AĞACI GÖRÜNÜMÜ -->
+    <div id="stage-bracket-panel">
+      <div class="bracket-grid" id="stage-bracket-grid"></div>
+    </div>
+
+    <footer style="display:flex; justify-content:space-between; color:var(--text-muted); font-size:12px; border-top:1px solid rgba(255,255,255,0.1); padding-top:10px;">
+      <span>⚓ 4 Kişilik Takımlar • 4 Tur • 5 Popüler Cevap • Her Turda Yüzleşme</span>
+      <span>1. Tur: 1x | 2. Tur: 2x | 3. Tur: 3x | 4. Tur: 4x</span>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       2. SUNUCU / HAKEM KONTROL PANELİ (1. SEKME - LAPTOP EKRANI)
+       ========================================================= -->
+  <div id="host-view" class="active">
+    <div class="host-grid">
+      <!-- SOL KOLON: VERİTABANI, MAÇ SEÇİMİ VE TURNUVA -->
+      <div>
+        <div class="panel-card">
+          <h3>
+            <span><span class="status-dot"></span>Google E-Tablo Bağlantısı</span>
+            <button class="btn btn-dark btn-sm" onclick="fetchFromSheets()">🔄 Yenile</button>
+          </h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;" id="sync-status">
+            Bağlantı hazır. Yeni bir sekmede daha açıp üstten "Sahne Ekranı"na geçin.
+          </p>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-blue w-full" onclick="openStageWindow()">📺 Sahne Sekmesi Aç</button>
+            <button class="btn btn-gold w-full" onclick="toggleStageViewMode()">🏆 Ağaç / Tahta Geçişi</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3><span>⚔️ Maç Seçimi ve Turnuva</span></h3>
+          <label style="font-size:12px; color:var(--text-muted);">Oynanacak Maçı Seç:</label>
+          <select id="match-selector" onchange="selectMatch(this.value)"></select>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+            <div style="background:#061326; padding:10px; border-radius:10px; text-align:center;">
+              <div style="font-size:11px; color:var(--text-muted);">Takım A</div>
+              <div style="font-weight:800; font-size:16px;" id="host-label-A">9-A</div>
+              <input type="number" id="host-input-scoreA" value="0" onchange="manualScoreChange('A', this.value)" style="margin-top:6px; text-align:center; font-weight:800;">
+            </div>
+            <div style="background:#061326; padding:10px; border-radius:10px; text-align:center;">
+              <div style="font-size:11px; color:var(--text-muted);">Takım B</div>
+              <div style="font-weight:800; font-size:16px;" id="host-label-B">9-B</div>
+              <input type="number" id="host-input-scoreB" value="0" onchange="manualScoreChange('B', this.value)" style="margin-top:6px; text-align:center; font-weight:800;">
+            </div>
+          </div>
+
+          <button class="btn btn-green w-full" onclick="finishAndSaveMatch()" style="margin-bottom:8px;">
+            💾 Maçı Bitir ve Turnuva Ağacını Güncelle
+          </button>
+          <button class="btn btn-dark btn-sm w-full" onclick="resetTournamentConfirm()">
+            ⚠️ Tüm Turnuva Skorlarını Sıfırla
+          </button>
+        </div>
+
+        <div class="panel-card">
+          <h3><span>📊 Canlı Turnuva Özeti</span></h3>
+          <div id="host-bracket-summary" style="font-size:12px; line-height:1.6;"></div>
+        </div>
+      </div>
+
+      <!-- ORTA KOLON: TUR, YÜZLEŞME, SORU VE 5 CEVAP YÖNETİMİ -->
+      <div>
+        <div class="panel-card">
+          <h3>
+            <span>🎯 Tur ve Çarpan Yönetimi</span>
+            <span style="color:#fff;" id="host-pot-badge">Tur Havuzu: 0 Puan</span>
+          </h3>
+          <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:12px;">
+            <button class="btn btn-dark" id="round-btn-1" onclick="setRound(1)">1. Tur (1x)</button>
+            <button class="btn btn-dark" id="round-btn-2" onclick="setRound(2)">2. Tur (2x)</button>
+            <button class="btn btn-dark" id="round-btn-3" onclick="setRound(3)">3. Tur (3x)</button>
+            <button class="btn btn-dark" id="round-btn-4" onclick="setRound(4)">4. Tur (4x)</button>
+          </div>
+
+          <!-- YÜZLEŞME VE KONTROL BUTONLARI -->
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <button class="btn btn-gold" onclick="triggerBuzz('A')">🔔 Yüzleşme: Takım A (Tuş: 1)</button>
+            <button class="btn btn-dark" onclick="clearBuzz()">⚪ Yüzleşme Temizle</button>
+            <button class="btn btn-gold" onclick="triggerBuzz('B')">🔔 Yüzleşme: Takım B (Tuş: 2)</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+            <button class="btn btn-blue btn-sm" onclick="setControlTeam('A')">⬅️ Soru Kontrolü: Takım A</button>
+            <button class="btn btn-blue btn-sm" onclick="setControlTeam('B')">➡️ Soru Kontrolü: Takım B</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>
+            <span>❓ Aktif Soru ve 5 Popüler Cevap</span>
+            <button class="btn btn-dark btn-sm" onclick="revealAllAnswers()">👁️ Tümünü Aç</button>
+          </h3>
+          <label style="font-size:12px; color:var(--text-muted);">Soru Havuzundan Seç (Kullanılmayanlar üstte):</label>
+          <select id="question-selector" onchange="selectQuestion(this.value)"></select>
+
+          <div style="background:#061326; padding:10px 12px; border-radius:10px; font-weight:700; font-size:14px; margin-bottom:12px; border-left:4px solid var(--gold);" id="host-active-question">
+            Soru seçiniz...
+          </div>
+
+          <div id="host-answers-container"></div>
+
+          <!-- YANLIŞ (X) VE PUAN AKTARMA -->
+          <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap:8px; margin-top:14px;">
+            <button class="btn btn-red" onclick="addStrike()">❌ YANLIŞ CEVAP (X Ekle)</button>
+            <button class="btn btn-dark" onclick="resetStrikes()">🔄 Çarpıları Sıfırla</button>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
+            <button class="btn btn-green" onclick="awardPotTo('A')">🏆 Tur Puanını Takım A'ya Ver</button>
+            <button class="btn btn-green" onclick="awardPotTo('B')">🏆 Tur Puanını Takım B'ye Ver</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAĞ KOLON: BUZZIN.LIVE ENTEGRASYONU -->
+      <div>
+        <div class="panel-card">
+          <h3>
+            <span>📱 BuzzIn.live Canlı Oda</span>
+            <a href="https://buzzin.live" target="_blank" style="color:var(--sky); font-size:11px; text-decoration:none;">Yeni Pencerede Aç ↗</a>
+          </h3>
+          <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
+            Buradan oda oluşturup kodu öğrencilere verin. Kimin bastığını görünce klavyeden <b>1</b> (Takım A) veya <b>2</b> (Takım B) tuşuna basarak sahneyi kilitleyebilirsiniz.
+          </p>
+          <div class="buzzin-frame-box">
+            <iframe src="https://buzzin.live" title="BuzzIn.live Buzzer" allow="autoplay"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. GOOGLE APPS SCRIPT WEB UYGULAMASI BAĞLANTISI
+    // =========================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzPv8IOHERn-wdlYPJs0muMPX9_0l46L6j4myakJAKKdYLXYyKJNCaVn4f80V1DLTc1lQ/exec";
+
+    // İki sekme arası anlık senkronizasyon kanalı
+    const channel = new BroadcastChannel('denizciler_yarisiyor_channel');
+
+    // =========================================================
+    // 2. UYGULAMA DURUMU (STATE)
+    // =========================================================
+    let state = {
+      viewMode: 'arena', // 'arena' veya 'bracket'
+      muted: false,
+      takimlar: [],
+      sorular: [],
+      turnuva: [],
+      activeMatchId: 'M1',
+      teamA: '9-A',
+      teamB: '9-B',
+      scoreA: 0,
+      scoreB: 0,
+      round: 1,
+      multiplier: 1,
+      controlTeam: null, // 'A' | 'B' | null
+      buzzTeam: null,    // 'A' | 'B' | null
+      strikes: 0,
+      activeQuestionId: null,
+      revealed: [false, false, false, false, false]
+    };
+
+    // =========================================================
+    // 3. ORİJİNAL YARIŞMA TARZI SES MOTORU (Web Audio + Harici Dosya Desteği)
+    // =========================================================
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    // Eğer ileride kendi orijinal mp3 dosyalarını (ding.mp3, buzzer.mp3, faceoff.mp3, win.mp3)
+    // aynı klasöre eklersen otomatik olarak onları çalar; yoksa klasik yarışma tonlarını üretir.
+    const customAudioFiles = {
+      ding: new Audio('ding.mp3'),
+      buzzer: new Audio('buzzer.mp3'),
+      faceoff: new Audio('faceoff.mp3'),
+      win: new Audio('win.mp3')
+    };
+
+    function playSound(type) {
+      if (state.muted) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const custom = customAudioFiles[type];
+      if (custom && custom.readyState >= 2) {
+        custom.currentTime = 0;
+        custom.play().catch(() => synthesizeSound(type));
+        return;
+      }
+      synthesizeSound(type);
+    }
+
+    function synthesizeSound(type) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'ding') {
+        // Orijinal Family Feud doğru cevap "Clang / Ding" çanı
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(1046.5, now); // C6
+        osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.08); // E6
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+        osc.start(now);
+        osc.stop(now + 0.85);
+      } else if (type === 'buzzer') {
+        // Kalın yanlış cevap "DIIIT!" sesi
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.linearRampToValueAtTime(92, now + 0.55);
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      } else if (type === 'faceoff') {
+        // Yüzleşme buton sesi
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880, now + 0.09);
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      } else if (type === 'win') {
+        // Tur / Maç kazanma fanfarı
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, now + idx * 0.11);
+          g.gain.setValueAtTime(0.35, now + idx * 0.11);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.55);
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start(now + idx * 0.11);
+          o.stop(now + idx * 0.11 + 0.55);
+        });
+      }
+    }
+
+    // =========================================================
+    // 4. VERİ ÇEKME VE KAYDETME (GOOGLE SHEETS)
+    // =========================================================
+    async function fetchFromSheets() {
+      const statusEl = document.getElementById('sync-status');
+      statusEl.textContent = "Google E-Tablo'dan veriler çekiliyor...";
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getAll`);
+        const data = await res.json();
+        if (data.status === 'ok') {
+          state.takimlar = data.takimlar || [];
+          state.sorular = data.sorular || [];
+          state.turnuva = data.turnuva || [];
+
+          populateMatchSelector();
+          populateQuestionSelector();
+          if (!state.activeQuestionId && state.sorular.length > 0) {
+            const firstUnused = state.sorular.find(s => !s.kullanildi) || state.sorular[0];
+            selectQuestion(firstUnused.id, false);
+          }
+          statusEl.textContent = `✅ Bağlı (${state.sorular.length} soru, ${state.turnuva.length} maç yüklendi)`;
+          broadcastAndRender();
+        }
+      } catch (err) {
+        statusEl.textContent = "⚠️ Bağlantı hatası: URL veya dağıtım izinlerini kontrol edin.";
+        console.error(err);
+      }
+    }
+
+    async function finishAndSaveMatch() {
+      const kazanan = state.scoreA > state.scoreB ? state.teamA : (state.scoreB > state.scoreA ? state.teamB : '');
+      if (!kazanan) {
+        alert("Beraberlik var! Kazananı belirlemek için önce bir takıma puan ekleyin.");
+        return;
+      }
+      if (!confirm(`${state.teamA} (${state.scoreA}) - ${state.teamB} (${state.scoreB})\nKazanan: ${kazanan}\n\nMaç kaydedilip turnuva ağacı güncellensin mi?`)) {
+        return;
+      }
+
+      playSound('win');
+      broadcastSound('win');
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'saveMatchResult',
+            macId: state.activeMatchId,
+            puanA: state.scoreA,
+            puanB: state.scoreB,
+            kazanan: kazanan
+          })
+        });
+        const result = await res.json();
+        if (result.status === 'ok' && result.data) {
+          state.turnuva = result.data.turnuva;
+          populateMatchSelector();
+          state.viewMode = 'bracket';
+          broadcastAndRender();
+          alert(`Maç kaydedildi! ${kazanan} bir üst tura yükseldi ve turnuva ağacı güncellendi.`);
+        }
+      } catch (err) {
+        alert("Kayıt sırasında hata oluştu: " + err);
+      }
+    }
+
+    async function markQuestionUsedInSheet(soruId) {
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'markQuestionUsed', soruId: soruId, used: true })
+        });
+        const q = state.sorular.find(s => String(s.id) === String(soruId));
+        if (q) q.kullanildi = true;
+        populateQuestionSelector();
+      } catch (e) { console.error(e); }
+    }
+
+    async function resetTournamentConfirm() {
+      if (!confirm("DİKKAT: Tüm maç skorları ve finalist eşleşmeleri sıfırlanacak (Sorular ve takım listesi korunur). Emin misiniz?")) return;
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'resetTournament' })
+      });
+      await fetchFromSheets();
+      alert("Turnuva sıfırlandı.");
+    }
+
+    // =========================================================
+    // 5. OYUN KONTROLLERİ
+    // =========================================================
+    function populateMatchSelector() {
+      const sel = document.getElementById('match-selector');
+      sel.innerHTML = '';
+      state.turnuva.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m.MacID;
+        opt.textContent = `${m.MacID} (${m.Gun}) — ${m.Asama}: ${m.TakimA} vs ${m.TakimB} [${m.Durum}]`;
+        if (m.MacID === state.activeMatchId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      if (state.turnuva.length > 0) {
+        selectMatch(state.activeMatchId || state.turnuva[0].MacID, false);
+      }
+    }
+
+    function selectMatch(macId, shouldBroadcast = true) {
+      state.activeMatchId = macId;
+      const m = state.turnuva.find(x => x.MacID === macId);
+      if (m) {
+        state.teamA = m.TakimA;
+        state.teamB = m.TakimB;
+        state.scoreA = Number(m.PuanA) || 0;
+        state.scoreB = Number(m.PuanB) || 0;
+        state.round = 1;
+        state.multiplier = 1;
+        state.strikes = 0;
+        state.controlTeam = null;
+        state.buzzTeam = null;
+        state.viewMode = 'arena';
+      }
+      if (shouldBroadcast) broadcastAndRender();
+    }
+
+    function populateQuestionSelector() {
+      const sel = document.getElementById('question-selector');
+      sel.innerHTML = '';
+      const sorted = [...state.sorular].sort((a, b) => Number(a.kullanildi) - Number(b.kullanildi));
+      sorted.forEach(q => {
+        const opt = document.createElement('option');
+        opt.value = q.id;
+        opt.textContent = `${q.kullanildi ? '✅ [Kullanıldı] ' : '🆕 '}${q.id} (${q.kategori}): ${q.soru.slice(0, 65)}...`;
+        if (String(q.id) === String(state.activeQuestionId)) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function selectQuestion(soruId, shouldBroadcast = true) {
+      state.activeQuestionId = soruId;
+      state.revealed = [false, false, false, false, false];
+      state.strikes = 0;
+      state.buzzTeam = null;
+      state.controlTeam = null;
+      if (shouldBroadcast) broadcastAndRender();
+    }
+
+    function setRound(r) {
+      state.round = r;
+      state.multiplier = r; // 1. tur 1x, 2. tur 2x, 3. tur 3x, 4. tur 4x
+      state.strikes = 0;
+      state.buzzTeam = null;
+      state.controlTeam = null;
+      broadcastAndRender();
+    }
+
+    function triggerBuzz(team) {
+      state.buzzTeam = team;
+      state.controlTeam = team;
+      playSound('faceoff');
+      broadcastSound('faceoff');
+      broadcastAndRender();
+    }
+
+    function clearBuzz() {
+      state.buzzTeam = null;
+      broadcastAndRender();
+    }
+
+    function setControlTeam(team) {
+      state.controlTeam = team;
+      state.buzzTeam = null;
+      broadcastAndRender();
+    }
+
+    function toggleAnswer(idx) {
+      state.revealed[idx] = !state.revealed[idx];
+      if (state.revealed[idx]) {
+        playSound('ding');
+        broadcastSound('ding');
+        if (state.activeQuestionId) markQuestionUsedInSheet(state.activeQuestionId);
+      }
+      broadcastAndRender();
+    }
+
+    function revealAllAnswers() {
+      state.revealed = [true, true, true, true, true];
+      playSound('ding');
+      broadcastSound('ding');
+      broadcastAndRender();
+    }
+
+    function addStrike() {
+      if (state.strikes < 3) state.strikes++;
+      playSound('buzzer');
+      broadcastSound('buzzer');
+      broadcastStrikeOverlay(state.strikes);
+      broadcastAndRender();
+    }
+
+    function resetStrikes() {
+      state.strikes = 0;
+      broadcastAndRender();
+    }
+
+    function calculateCurrentPot() {
+      const q = state.sorular.find(s => String(s.id) === String(state.activeQuestionId));
+      if (!q) return 0;
+      let raw = 0;
+      q.cevaplar.forEach((c, idx) => {
+        if (state.revealed[idx]) raw += Number(c.puan) || 0;
+      });
+      return raw * state.multiplier;
+    }
+
+    function awardPotTo(team) {
+      const pot = calculateCurrentPot();
+      if (pot === 0) return;
+      if (team === 'A') state.scoreA += pot;
+      if (team === 'B') state.scoreB += pot;
+      playSound('win');
+      broadcastSound('win');
+      // Tur puanı aktarıldıktan sonra cevapları açık bırakıp pot sıfırlanmasın diye bir sonraki tura geçmeye hazır tutarız
+      broadcastAndRender();
+    }
+
+    function manualScoreChange(team, val) {
+      if (team === 'A') state.scoreA = Number(val) || 0;
+      if (team === 'B') state.scoreB = Number(val) || 0;
+      broadcastAndRender();
+    }
+
+    // =========================================================
+    // 6. EKRAN MODLARI VE SENKRONİZASYON
+    // =========================================================
+    function switchMode(mode) {
+      document.getElementById('host-view').classList.toggle('active', mode === 'host');
+      document.getElementById('stage-view').classList.toggle('active', mode === 'stage');
+      document.getElementById('btn-mode-host').classList.toggle('active', mode === 'host');
+      document.getElementById('btn-mode-stage').classList.toggle('active', mode === 'stage');
+      renderAll();
+    }
+
+    function openStageWindow() {
+      window.open(window.location.href.split('#')[0] + '#stage', '_blank');
+    }
+
+    function toggleStageViewMode() {
+      state.viewMode = (state.viewMode === 'arena') ? 'bracket' : 'arena';
+      broadcastAndRender();
+    }
+
+    function toggleMute() {
+      state.muted = !state.muted;
+      document.getElementById('btn-mute').textContent = state.muted ? '🔇 Sessiz' : '🔊 Ses Açık';
+      broadcastAndRender();
+    }
+
+    function broadcastAndRender() {
+      channel.postMessage({ type: 'STATE_SYNC', state });
+      renderAll();
+    }
+
+    function broadcastSound(soundType) {
+      channel.postMessage({ type: 'PLAY_SOUND', soundType });
+    }
+
+    function broadcastStrikeOverlay(count) {
+      showStrikeOverlay(count);
+      channel.postMessage({ type: 'STRIKE_OVERLAY', count });
+    }
+
+    function showStrikeOverlay(count) {
+      const overlay = document.getElementById('big-strike-overlay');
+      overlay.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const div = document.createElement('div');
+        div.className = 'giant-x';
+        div.textContent = 'X';
+        overlay.appendChild(div);
+      }
+      overlay.classList.add('show');
+      setTimeout(() => overlay.classList.remove('show'), 1300);
+    }
+
+    channel.onmessage = (event) => {
+      const msg = event.data;
+      if (msg.type === 'STATE_SYNC') {
+        state = msg.state;
+        renderAll();
+      } else if (msg.type === 'PLAY_SOUND') {
+        if (document.getElementById('stage-view').classList.contains('active')) {
+          playSound(msg.soundType);
+        }
+      } else if (msg.type === 'STRIKE_OVERLAY') {
+        showStrikeOverlay(msg.count);
+      } else if (msg.type === 'REQUEST_STATE') {
+        channel.postMessage({ type: 'STATE_SYNC', state });
+      }
+    };
+
+    // Klavye kısayolları (Sunucu ekranında 1 = Takım A yüzleşme, 2 = Takım B yüzleşme, X = Yanlış)
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (!document.getElementById('host-view').classList.contains('active')) return;
+      if (e.key === '1') triggerBuzz('A');
+      if (e.key === '2') triggerBuzz('B');
+      if (e.key.toLowerCase() === 'x') addStrike();
+    });
+
+    // =========================================================
+    // 7. ARAYÜZ ÇİZİMİ (RENDER)
+    // =========================================================
+    function getRosterText(className) {
+      const t = state.takimlar.find(x => x.Sinif === className);
+      if (!t) return '';
+      const players = [t.Oyuncu1, t.Oyuncu2, t.Oyuncu3, t.Oyuncu4].filter(p => p && String(p).trim() !== '');
+      return players.join(' • ');
+    }
+
+    function renderAll() {
+      const activeMatch = state.turnuva.find(m => m.MacID === state.activeMatchId) || { Asama: 'Denizciler Yarışıyor' };
+      const q = state.sorular.find(s => String(s.id) === String(state.activeQuestionId));
+      const pot = calculateCurrentPot();
+
+      // --- SAHNE EKRANI GÜNCELLEME ---
+      document.getElementById('stage-phase').textContent = activeMatch.Asama;
+      document.getElementById('stage-round').textContent = state.round;
+      document.getElementById('stage-multiplier').textContent = `${state.multiplier}x`;
+
+      document.getElementById('stage-teamA-name').textContent = state.teamA;
+      document.getElementById('stage-teamB-name').textContent = state.teamB;
+      document.getElementById('stage-teamA-roster').textContent = getRosterText(state.teamA);
+      document.getElementById('stage-teamB-roster').textContent = getRosterText(state.teamB);
+      document.getElementById('stage-teamA-score').textContent = state.scoreA;
+      document.getElementById('stage-teamB-score').textContent = state.scoreB;
+
+      const podA = document.getElementById('podium-A');
+      const podB = document.getElementById('podium-B');
+      podA.className = 'team-podium' + (state.buzzTeam === 'A' ? ' buzz-winner' : (state.controlTeam === 'A' ? ' active-control' : ''));
+      podB.className = 'team-podium' + (state.buzzTeam === 'B' ? ' buzz-winner' : (state.controlTeam === 'B' ? ' active-control' : ''));
+
+      document.getElementById('tag-A').textContent = state.buzzTeam === 'A' ? '🔔 ÖNCE BASTI!' : (state.controlTeam === 'A' ? '⚓ SÖZ HAKKI' : 'HAZIR');
+      document.getElementById('tag-B').textContent = state.buzzTeam === 'B' ? '🔔 ÖNCE BASTI!' : (state.controlTeam === 'B' ? '⚓ SÖZ HAKKI' : 'HAZIR');
+
+      document.getElementById('stage-pot').textContent = pot;
+      document.getElementById('stage-question').textContent = q ? q.soru : 'Soru bekleniyor...';
+
+      const stageAnsEl = document.getElementById('stage-answers');
+      stageAnsEl.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const ans = q && q.cevaplar[i] ? q.cevaplar[i] : { metin: '---', puan: 0 };
+        const isRev = state.revealed[i];
+        stageAnsEl.innerHTML += `
+          <div class="answer-slot ${isRev ? 'revealed' : ''}">
+            <div class="answer-inner">
+              <div class="answer-front">
+                <div class="rank-circle">${i + 1}</div>
+              </div>
+              <div class="answer-back">
+                <span class="ans-text">${ans.metin}</span>
+                <span class="ans-points">${ans.puan}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      for (let s = 1; s <= 3; s++) {
+        document.getElementById(`stage-x-${s}`).classList.toggle('active', state.strikes >= s);
+      }
+
+      // Arena vs Turnuva Ağacı Görünümü
+      document.getElementById('stage-arena-wrapper').classList.toggle('hide', state.viewMode === 'bracket');
+      document.getElementById('stage-bracket-panel').classList.toggle('show', state.viewMode === 'bracket');
+      renderBracket();
+
+      // --- SUNUCU PANELİ GÜNCELLEME ---
+      document.getElementById('host-label-A').textContent = state.teamA;
+      document.getElementById('host-label-B').textContent = state.teamB;
+      document.getElementById('host-input-scoreA').value = state.scoreA;
+      document.getElementById('host-input-scoreB').value = state.scoreB;
+      document.getElementById('host-pot-badge').textContent = `Tur Havuzu: ${pot} Puan (${state.multiplier}x)`;
+
+      for (let r = 1; r <= 4; r++) {
+        const btn = document.getElementById(`round-btn-${r}`);
+        btn.className = (state.round === r) ? 'btn btn-gold' : 'btn btn-dark';
+      }
+
+      document.getElementById('host-active-question').textContent = q ? `${q.id} — ${q.soru}` : 'Soru seçiniz...';
+
+      const hostAnsContainer = document.getElementById('host-answers-container');
+      hostAnsContainer.innerHTML = '';
+      if (q) {
+        q.cevaplar.forEach((c, idx) => {
+          const open = state.revealed[idx];
+          hostAnsContainer.innerHTML += `
+            <div class="host-answer-row ${open ? 'is-open' : ''}">
+              <div>
+                <span style="font-weight:800; color:var(--gold); margin-right:8px;">#${idx + 1}</span>
+                <span style="font-weight:700;">${c.metin}</span>
+                <span style="margin-left:8px; font-size:12px; color:var(--sky);">(${c.puan} × ${state.multiplier} = ${c.puan * state.multiplier} puan)</span>
+              </div>
+              <button class="btn ${open ? 'btn-green' : 'btn-gold'} btn-sm" onclick="toggleAnswer(${idx})">
+                ${open ? '✅ Açık (Kapat)' : '🔓 Cevabı Aç'}
+              </button>
+            </div>
+          `;
+        });
+      }
+    }
+
+    function renderBracket() {
+      const m1 = state.turnuva.find(m => m.MacID === 'M1');
+      const m2 = state.turnuva.find(m => m.MacID === 'M2');
+      const m3 = state.turnuva.find(m => m.MacID === 'M3');
+      const m4 = state.turnuva.find(m => m.MacID === 'M4');
+      const m5 = state.turnuva.find(m => m.MacID === 'M5');
+
+      const cardHTML = (m, isFinal = false) => {
+        if (!m) return '';
+        return `
+          <div class="b-card ${isFinal ? 'final-card' : ''}">
+            <div class="b-card-head">
+              <span>${m.Gun} • ${m.Asama}</span>
+              <span>${m.Durum}</span>
+            </div>
+            <div class="b-team-row ${m.Kazanan && m.Kazanan === m.TakimA ? 'winner' : ''}">
+              <span>${m.TakimA}</span>
+              <span>${m.PuanA}</span>
+            </div>
+            <div class="b-team-row ${m.Kazanan && m.Kazanan === m.TakimB ? 'winner' : ''}">
+              <span>${m.TakimB}</span>
+              <span>${m.PuanB}</span>
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('stage-bracket-grid').innerHTML = `
+        <div>
+          <div class="bracket-col-title">1. Gün — Sınıf Elemeleri</div>
+          ${cardHTML(m1)}
+          ${cardHTML(m2)}
+          ${cardHTML(m3)}
+        </div>
+        <div>
+          <div class="bracket-col-title">2. Gün — Yarı Final</div>
+          ${cardHTML(m4)}
+          <p style="font-size:12px; color:var(--text-muted); text-align:center;">
+            1. Gün galiplerinden en yüksek puanlı takım doğrudan Finale çıkar; diğer iki galip Yarı Finalde karşılaşır.
+          </p>
+        </div>
+        <div>
+          <div class="bracket-col-title">2. Gün — Şampiyonluk Finali</div>
+          ${cardHTML(m5, true)}
+        </div>
+      `;
+
+      // Sunucu yan özet listesi
+      const summaryEl = document.getElementById('host-bracket-summary');
+      summaryEl.innerHTML = state.turnuva.map(m => `
+        <div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between;">
+          <span><b>${m.MacID}:</b> ${m.TakimA} (${m.PuanA}) vs ${m.TakimB} (${m.PuanB})</span>
+          <span style="color:${m.Durum === 'TAMAMLANDI' ? 'var(--emerald)' : 'var(--gold)'}; font-weight:700;">
+            ${m.Kazanan ? '🏆 ' + m.Kazanan : m.Durum}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    // Sayfa açılışında URL hash kontrolü (#stage ise doğrudan projeksiyon modunda açılır)
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.location.hash === '#stage') {
+        switchMode('stage');
+        channel.postMessage({ type: 'REQUEST_STATE' });
+      }
+      fetchFromSheets();
+    });
+  </script>
+</body>
+</html>
