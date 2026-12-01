@@ -36,6 +36,105 @@
       font-family: 'Montserrat', sans-serif;
     }
 
+    /* ---------------- ŞİFRE GİRİŞ EKRANI (LOCK SCREEN) ---------------- */
+    #auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(245, 185, 33, 0.14), transparent 60%),
+        linear-gradient(180deg, #07162c 0%, #030a14 100%);
+    }
+
+    #auth-gate.active {
+      display: flex;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(12, 34, 66, 0.95);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .auth-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--navy-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 0 24px rgba(245, 185, 33, 0.45);
+    }
+
+    .auth-card h2 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .auth-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .auth-input-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .auth-input {
+      width: 100%;
+      background: #050f1e;
+      border: 1px solid rgba(245, 185, 33, 0.45);
+      color: #fff;
+      padding: 12px 44px 12px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      letter-spacing: 1px;
+      outline: none;
+    }
+
+    .auth-input:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(245, 185, 33, 0.2);
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+    }
+
+    .auth-error {
+      color: #fb7185;
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 18px;
+      margin-bottom: 10px;
+    }
+
     /* ---------------- EKRAN SEÇİCİ (MOD BAR) ---------------- */
     .mode-switcher {
       position: fixed;
@@ -173,13 +272,11 @@
       box-shadow: 0 0 15px rgba(225, 29, 72, 0.6);
     }
 
-    /* ANA ARENA: TAKIM A - ANKET TAHTASI - TAKIM B */
     .stage-arena {
       display: grid;
       grid-template-columns: 260px 1fr 260px;
       gap: 24px;
       align-items: center;
-      my: auto;
       padding: 18px 0;
     }
 
@@ -259,7 +356,6 @@
       letter-spacing: 2px;
     }
 
-    /* ORTA ANKET TAHTASI */
     .survey-board {
       background: linear-gradient(180deg, #0d2547 0%, #07152b 100%);
       border: 4px solid var(--gold);
@@ -395,7 +491,6 @@
       text-align: center;
     }
 
-    /* YANLIŞ ÇARPILAR (X - X - X) */
     .strikes-bar {
       display: flex;
       justify-content: center;
@@ -427,7 +522,6 @@
       transform: scale(1.08);
     }
 
-    /* BÜYÜK EKRAN ORTASI DEV X OVERLAY */
     .big-strike-overlay {
       position: fixed;
       inset: 0;
@@ -467,7 +561,6 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* SAHNE GÖRÜNÜMÜ İÇİNDE TURNUVA AĞACI MODU */
     #stage-bracket-panel {
       display: none;
       flex: 1;
@@ -668,11 +761,46 @@
 </head>
 <body>
 
+  <!-- ŞİFRE KORUMA EKRANI (KONTROL PANELİ İÇİN) -->
+  <div id="auth-gate">
+    <div class="auth-card">
+      <div class="auth-icon">🔐</div>
+      <h2>Sunucu Paneli Girişi</h2>
+      <p>Eryetiş Reis Denizcilik Meslek Lisesi — Denizciler Yarışıyor kontrol paneli şifre korumalıdır.</p>
+
+      <form onsubmit="handleUnlock(event)">
+        <div class="auth-input-wrap">
+          <input
+            type="password"
+            id="panel-password-input"
+            class="auth-input"
+            placeholder="Panel şifresini girin..."
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility()" title="Şifreyi Göster/Gizle">👁️</button>
+        </div>
+
+        <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-muted); margin-bottom:12px; cursor:pointer; justify-content:center;">
+          <input type="checkbox" id="remember-auth-check" checked />
+          Bu tarayıcıda oturumu açık tut
+        </label>
+
+        <div class="auth-error" id="auth-error-msg"></div>
+
+        <button type="submit" class="btn btn-gold w-full" style="padding:12px; font-size:14px;">
+          🔓 Panele Giriş Yap
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- ÜST EKRAN GEÇİŞ ÇUBUĞU -->
   <div class="mode-switcher">
     <button class="mode-btn active" id="btn-mode-host" onclick="switchMode('host')">🎛️ Sunucu Kontrol Paneli</button>
     <button class="mode-btn" id="btn-mode-stage" onclick="switchMode('stage')">📺 Sahne / Projeksiyon Ekranı</button>
     <button class="mode-btn" id="btn-mute" onclick="toggleMute()">🔊 Ses Açık</button>
+    <button class="mode-btn" id="btn-lock" onclick="lockHostPanel()" title="Paneli Kilitle">🔒 Kilitle</button>
   </div>
 
   <!-- DEV KIRMIZI ÇARPI EFEKTİ (SAHNE İÇİN) -->
@@ -708,7 +836,6 @@
     <!-- CANLI YARIŞMA ARENASI -->
     <div id="stage-arena-wrapper">
       <div class="stage-arena">
-        <!-- SOL TAKIM -->
         <div class="team-podium" id="podium-A">
           <div class="control-tag" id="tag-A">HAZIR</div>
           <div class="team-class-name" id="stage-teamA-name">9-A</div>
@@ -716,7 +843,6 @@
           <div class="team-score-box" id="stage-teamA-score">0</div>
         </div>
 
-        <!-- ORTA 5 CEVAPLI TAHTA -->
         <div class="survey-board">
           <div class="round-pot-bar">
             <span class="pot-label">Tur Puan Havuzu</span>
@@ -727,9 +853,7 @@
             Yarışma başlamak üzere...
           </div>
 
-          <div class="answers-list" id="stage-answers">
-            <!-- JS ile 5 cevap slotu oluşturulacak -->
-          </div>
+          <div class="answers-list" id="stage-answers"></div>
 
           <div class="strikes-bar">
             <div class="strike-box" id="stage-x-1">X</div>
@@ -738,7 +862,6 @@
           </div>
         </div>
 
-        <!-- SAĞ TAKIM -->
         <div class="team-podium" id="podium-B">
           <div class="control-tag" id="tag-B">HAZIR</div>
           <div class="team-class-name" id="stage-teamB-name">9-B</div>
@@ -762,9 +885,8 @@
   <!-- =========================================================
        2. SUNUCU / HAKEM KONTROL PANELİ (1. SEKME - LAPTOP EKRANI)
        ========================================================= -->
-  <div id="host-view" class="active">
+  <div id="host-view">
     <div class="host-grid">
-      <!-- SOL KOLON: VERİTABANI, MAÇ SEÇİMİ VE TURNUVA -->
       <div>
         <div class="panel-card">
           <h3>
@@ -812,7 +934,6 @@
         </div>
       </div>
 
-      <!-- ORTA KOLON: TUR, YÜZLEŞME, SORU VE 5 CEVAP YÖNETİMİ -->
       <div>
         <div class="panel-card">
           <h3>
@@ -826,7 +947,6 @@
             <button class="btn btn-dark" id="round-btn-4" onclick="setRound(4)">4. Tur (4x)</button>
           </div>
 
-          <!-- YÜZLEŞME VE KONTROL BUTONLARI -->
           <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
             <button class="btn btn-gold" onclick="triggerBuzz('A')">🔔 Yüzleşme: Takım A (Tuş: 1)</button>
             <button class="btn btn-dark" onclick="clearBuzz()">⚪ Yüzleşme Temizle</button>
@@ -852,7 +972,6 @@
 
           <div id="host-answers-container"></div>
 
-          <!-- YANLIŞ (X) VE PUAN AKTARMA -->
           <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap:8px; margin-top:14px;">
             <button class="btn btn-red" onclick="addStrike()">❌ YANLIŞ CEVAP (X Ekle)</button>
             <button class="btn btn-dark" onclick="resetStrikes()">🔄 Çarpıları Sıfırla</button>
@@ -865,7 +984,6 @@
         </div>
       </div>
 
-      <!-- SAĞ KOLON: BUZZIN.LIVE ENTEGRASYONU -->
       <div>
         <div class="panel-card">
           <h3>
@@ -889,14 +1007,92 @@
     // =========================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzPv8IOHERn-wdlYPJs0muMPX9_0l46L6j4myakJAKKdYLXYyKJNCaVn4f80V1DLTc1lQ/exec";
 
+    // =========================================================
+    // 2. PANEL ŞİFRE KORUMASI (SHA-256)
+    // Varsayılan şifre: "eryetis2026"
+    // Kendi şifrenizin SHA-256 hash'ini üretmek için tarayıcı konsolunda şu kodu çalıştırabilirsiniz:
+    // crypto.subtle.digest('SHA-256', new TextEncoder().encode('YENI_SIFRENIZ')).then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('')))
+    // =========================================================
+    const PANEL_PASSWORD_SHA256 = "02b922d222460417f7c9b64f1c9fb6a4a50427f0f2f009913f7d4160b44b196d";
+    const AUTH_STORAGE_KEY = "denizciler_host_auth_v1";
+    let isHostUnlocked = false;
+
+    async function sha256Hex(text) {
+      const encoded = new TextEncoder().encode(text);
+      const buffer = await crypto.subtle.digest('SHA-256', encoded);
+      return Array.from(new Uint8Array(buffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    function checkStoredAuth() {
+      const saved = sessionStorage.getItem(AUTH_STORAGE_KEY) || localStorage.getItem(AUTH_STORAGE_KEY);
+      if (saved === PANEL_PASSWORD_SHA256) {
+        isHostUnlocked = true;
+      }
+    }
+
+    async function handleUnlock(e) {
+      e.preventDefault();
+      const input = document.getElementById('panel-password-input');
+      const errEl = document.getElementById('auth-error-msg');
+      const remember = document.getElementById('remember-auth-check').checked;
+      const hash = await sha256Hex(input.value.trim());
+
+      if (hash === PANEL_PASSWORD_SHA256) {
+        isHostUnlocked = true;
+        errEl.textContent = '';
+        input.value = '';
+        if (remember) {
+          localStorage.setItem(AUTH_STORAGE_KEY, hash);
+        } else {
+          sessionStorage.setItem(AUTH_STORAGE_KEY, hash);
+        }
+        applyAuthGate();
+        fetchFromSheets();
+      } else {
+        errEl.textContent = 'Hatalı şifre! Lütfen tekrar deneyin.';
+        input.select();
+      }
+    }
+
+    function lockHostPanel() {
+      isHostUnlocked = false;
+      sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      applyAuthGate();
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById('panel-password-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function applyAuthGate() {
+      const isStageMode = document.getElementById('stage-view').classList.contains('active');
+      const gate = document.getElementById('auth-gate');
+      const hostView = document.getElementById('host-view');
+
+      if (!isStageMode && !isHostUnlocked) {
+        gate.classList.add('active');
+        hostView.classList.remove('active');
+        setTimeout(() => document.getElementById('panel-password-input')?.focus(), 50);
+      } else {
+        gate.classList.remove('active');
+        if (!isStageMode) {
+          hostView.classList.add('active');
+        }
+      }
+    }
+
     // İki sekme arası anlık senkronizasyon kanalı
     const channel = new BroadcastChannel('denizciler_yarisiyor_channel');
 
     // =========================================================
-    // 2. UYGULAMA DURUMU (STATE)
+    // 3. UYGULAMA DURUMU (STATE)
     // =========================================================
     let state = {
-      viewMode: 'arena', // 'arena' veya 'bracket'
+      viewMode: 'arena',
       muted: false,
       takimlar: [],
       sorular: [],
@@ -908,20 +1104,18 @@
       scoreB: 0,
       round: 1,
       multiplier: 1,
-      controlTeam: null, // 'A' | 'B' | null
-      buzzTeam: null,    // 'A' | 'B' | null
+      controlTeam: null,
+      buzzTeam: null,
       strikes: 0,
       activeQuestionId: null,
       revealed: [false, false, false, false, false]
     };
 
     // =========================================================
-    // 3. ORİJİNAL YARIŞMA TARZI SES MOTORU (Web Audio + Harici Dosya Desteği)
+    // 4. ORİJİNAL YARIŞMA TARZI SES MOTORU
     // =========================================================
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-    // Eğer ileride kendi orijinal mp3 dosyalarını (ding.mp3, buzzer.mp3, faceoff.mp3, win.mp3)
-    // aynı klasöre eklersen otomatik olarak onları çalar; yoksa klasik yarışma tonlarını üretir.
     const customAudioFiles = {
       ding: new Audio('ding.mp3'),
       buzzer: new Audio('buzzer.mp3'),
@@ -950,16 +1144,14 @@
       gain.connect(audioCtx.destination);
 
       if (type === 'ding') {
-        // Orijinal Family Feud doğru cevap "Clang / Ding" çanı
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(1046.5, now); // C6
-        osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.08); // E6
+        osc.frequency.setValueAtTime(1046.5, now);
+        osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.08);
         gain.gain.setValueAtTime(0.45, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
         osc.start(now);
         osc.stop(now + 0.85);
       } else if (type === 'buzzer') {
-        // Kalın yanlış cevap "DIIIT!" sesi
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(110, now);
         osc.frequency.linearRampToValueAtTime(92, now + 0.55);
@@ -968,7 +1160,6 @@
         osc.start(now);
         osc.stop(now + 0.6);
       } else if (type === 'faceoff') {
-        // Yüzleşme buton sesi
         osc.type = 'square';
         osc.frequency.setValueAtTime(587.33, now);
         osc.frequency.setValueAtTime(880, now + 0.09);
@@ -977,7 +1168,6 @@
         osc.start(now);
         osc.stop(now + 0.4);
       } else if (type === 'win') {
-        // Tur / Maç kazanma fanfarı
         const notes = [523.25, 659.25, 783.99, 1046.5];
         notes.forEach((freq, idx) => {
           const o = audioCtx.createOscillator();
@@ -995,11 +1185,11 @@
     }
 
     // =========================================================
-    // 4. VERİ ÇEKME VE KAYDETME (GOOGLE SHEETS)
+    // 5. VERİ ÇEKME VE KAYDETME (GOOGLE SHEETS)
     // =========================================================
     async function fetchFromSheets() {
       const statusEl = document.getElementById('sync-status');
-      statusEl.textContent = "Google E-Tablo'dan veriler çekiliyor...";
+      if (statusEl) statusEl.textContent = "Google E-Tablo'dan veriler çekiliyor...";
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=getAll`);
         const data = await res.json();
@@ -1014,11 +1204,11 @@
             const firstUnused = state.sorular.find(s => !s.kullanildi) || state.sorular[0];
             selectQuestion(firstUnused.id, false);
           }
-          statusEl.textContent = `✅ Bağlı (${state.sorular.length} soru, ${state.turnuva.length} maç yüklendi)`;
+          if (statusEl) statusEl.textContent = `✅ Bağlı (${state.sorular.length} soru, ${state.turnuva.length} maç yüklendi)`;
           broadcastAndRender();
         }
       } catch (err) {
-        statusEl.textContent = "⚠️ Bağlantı hatası: URL veya dağıtım izinlerini kontrol edin.";
+        if (statusEl) statusEl.textContent = "⚠️ Bağlantı hatası: URL veya dağıtım izinlerini kontrol edin.";
         console.error(err);
       }
     }
@@ -1083,7 +1273,7 @@
     }
 
     // =========================================================
-    // 5. OYUN KONTROLLERİ
+    // 6. OYUN KONTROLLERİ
     // =========================================================
     function populateMatchSelector() {
       const sel = document.getElementById('match-selector');
@@ -1142,7 +1332,7 @@
 
     function setRound(r) {
       state.round = r;
-      state.multiplier = r; // 1. tur 1x, 2. tur 2x, 3. tur 3x, 4. tur 4x
+      state.multiplier = r;
       state.strikes = 0;
       state.buzzTeam = null;
       state.controlTeam = null;
@@ -1215,7 +1405,6 @@
       if (team === 'B') state.scoreB += pot;
       playSound('win');
       broadcastSound('win');
-      // Tur puanı aktarıldıktan sonra cevapları açık bırakıp pot sıfırlanmasın diye bir sonraki tura geçmeye hazır tutarız
       broadcastAndRender();
     }
 
@@ -1226,13 +1415,14 @@
     }
 
     // =========================================================
-    // 6. EKRAN MODLARI VE SENKRONİZASYON
+    // 7. EKRAN MODLARI VE SENKRONİZASYON
     // =========================================================
     function switchMode(mode) {
-      document.getElementById('host-view').classList.toggle('active', mode === 'host');
-      document.getElementById('stage-view').classList.toggle('active', mode === 'stage');
-      document.getElementById('btn-mode-host').classList.toggle('active', mode === 'host');
-      document.getElementById('btn-mode-stage').classList.toggle('active', mode === 'stage');
+      const isStage = (mode === 'stage');
+      document.getElementById('stage-view').classList.toggle('active', isStage);
+      document.getElementById('btn-mode-host').classList.toggle('active', !isStage);
+      document.getElementById('btn-mode-stage').classList.toggle('active', isStage);
+      applyAuthGate();
       renderAll();
     }
 
@@ -1294,8 +1484,8 @@
       }
     };
 
-    // Klavye kısayolları (Sunucu ekranında 1 = Takım A yüzleşme, 2 = Takım B yüzleşme, X = Yanlış)
     document.addEventListener('keydown', (e) => {
+      if (!isHostUnlocked) return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
       if (!document.getElementById('host-view').classList.contains('active')) return;
       if (e.key === '1') triggerBuzz('A');
@@ -1304,7 +1494,7 @@
     });
 
     // =========================================================
-    // 7. ARAYÜZ ÇİZİMİ (RENDER)
+    // 8. ARAYÜZ ÇİZİMİ (RENDER)
     // =========================================================
     function getRosterText(className) {
       const t = state.takimlar.find(x => x.Sinif === className);
@@ -1318,7 +1508,6 @@
       const q = state.sorular.find(s => String(s.id) === String(state.activeQuestionId));
       const pot = calculateCurrentPot();
 
-      // --- SAHNE EKRANI GÜNCELLEME ---
       document.getElementById('stage-phase').textContent = activeMatch.Asama;
       document.getElementById('stage-round').textContent = state.round;
       document.getElementById('stage-multiplier').textContent = `${state.multiplier}x`;
@@ -1365,12 +1554,12 @@
         document.getElementById(`stage-x-${s}`).classList.toggle('active', state.strikes >= s);
       }
 
-      // Arena vs Turnuva Ağacı Görünümü
       document.getElementById('stage-arena-wrapper').classList.toggle('hide', state.viewMode === 'bracket');
       document.getElementById('stage-bracket-panel').classList.toggle('show', state.viewMode === 'bracket');
       renderBracket();
 
-      // --- SUNUCU PANELİ GÜNCELLEME ---
+      if (!isHostUnlocked) return;
+
       document.getElementById('host-label-A').textContent = state.teamA;
       document.getElementById('host-label-B').textContent = state.teamB;
       document.getElementById('host-input-scoreA').value = state.scoreA;
@@ -1452,23 +1641,26 @@
         </div>
       `;
 
-      // Sunucu yan özet listesi
       const summaryEl = document.getElementById('host-bracket-summary');
-      summaryEl.innerHTML = state.turnuva.map(m => `
-        <div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between;">
-          <span><b>${m.MacID}:</b> ${m.TakimA} (${m.PuanA}) vs ${m.TakimB} (${m.PuanB})</span>
-          <span style="color:${m.Durum === 'TAMAMLANDI' ? 'var(--emerald)' : 'var(--gold)'}; font-weight:700;">
-            ${m.Kazanan ? '🏆 ' + m.Kazanan : m.Durum}
-          </span>
-        </div>
-      `).join('');
+      if (summaryEl) {
+        summaryEl.innerHTML = state.turnuva.map(m => `
+          <div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between;">
+            <span><b>${m.MacID}:</b> ${m.TakimA} (${m.PuanA}) vs ${m.TakimB} (${m.PuanB})</span>
+            <span style="color:${m.Durum === 'TAMAMLANDI' ? 'var(--emerald)' : 'var(--gold)'}; font-weight:700;">
+              ${m.Kazanan ? '🏆 ' + m.Kazanan : m.Durum}
+            </span>
+          </div>
+        `).join('');
+      }
     }
 
-    // Sayfa açılışında URL hash kontrolü (#stage ise doğrudan projeksiyon modunda açılır)
     window.addEventListener('DOMContentLoaded', () => {
+      checkStoredAuth();
       if (window.location.hash === '#stage') {
         switchMode('stage');
         channel.postMessage({ type: 'REQUEST_STATE' });
+      } else {
+        applyAuthGate();
       }
       fetchFromSheets();
     });
