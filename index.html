@@ -1482,13 +1482,14 @@
     // 7. EKRAN MODLARI VE SENKRONİZASYON (BroadcastChannel + Storage)
     // =========================================================
     function switchMode(mode) {
-      const isStage = (mode === 'stage');
-      document.body.classList.toggle('is-stage-mode', isStage);
-      document.getElementById('stage-view').classList.toggle('active', isStage);
-      document.getElementById('btn-mode-host').classList.toggle('active', !isStage);
-      document.getElementById('btn-mode-stage').classList.toggle('active', isStage);
-      applyAuthGate();
-      renderAll();
+  const isStage = (mode === 'stage');
+  document.body.classList.toggle('is-stage-mode', isStage);
+  document.getElementById('stage-view').classList.toggle('active', isStage);
+  document.getElementById('host-view').classList.toggle('active', !isStage && isHostUnlocked);
+  document.getElementById('btn-mode-host').classList.toggle('active', !isStage);
+  document.getElementById('btn-mode-stage').classList.toggle('active', isStage);
+  applyAuthGate();
+  renderAll();
     }
 
     function openStageWindow() {
